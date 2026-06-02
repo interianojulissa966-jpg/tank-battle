@@ -501,6 +501,7 @@ function playerHit() {
   // 重置玩家位置
   player.x = 10 * TILE;
   player.y = 13 * TILE;
+  clearSpawnArea(10, 13);
   if (lives <= 0) gameOver('lives');
 }
 
@@ -547,13 +548,26 @@ function loadLevel(lvl) {
   player.x = 10 * TILE;
   player.y = 13 * TILE;
   player.dir = DIR.UP;
+  clearSpawnArea(10, 13);
   document.getElementById('level').textContent = lvl;
+}
+
+function clearSpawnArea(cx, cy) {
+  for (let r = cy - 1; r <= cy + 1; r++) {
+    for (let c = cx - 1; c <= cx + 1; c++) {
+      if (r >= 0 && r < ROWS && c >= 0 && c < COLS) {
+        const t = MAP[r * COLS + c];
+        if (t === 1) MAP[r * COLS + c] = 0; // 清除砖墙
+      }
+    }
+  }
 }
 
 // --- 重生 ---
 function respawnPlayer() {
   if (!player) player = new Tank(10 * TILE, 13 * TILE, DIR.UP, '#44cc44', true);
   else { player.alive = true; player.x = 10 * TILE; player.y = 13 * TILE; player.dir = DIR.UP; }
+  clearSpawnArea(10, 13);
 }
 
 // --- 绘制地图 ---
